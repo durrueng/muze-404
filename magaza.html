@@ -6,27 +6,110 @@
   <title>Mağaza &amp; Edisyonlar — MÜZE 404</title>
   <style>
     :root {
-      --bg: #0c0c0c;
-      --surface: #151514;
-      --text: #f3f0e8;
-      --muted: #a39f96;
-      --accent: #ff4d29;
-      --border: #2a2926;
+      --bg: #101114;
+      --surface: #202329;
+      --surface-deep: #17191e;
+      --text: #E8E4DC;
+      --muted: #C6B99F;
+      --accent: #A68A59;
+      --border: #32363f;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: var(--bg); color: var(--text); font-family: Arial, Helvetica, sans-serif; line-height: 1.6; }
-    .topbar { background: var(--accent); color: #0c0c0c; font-size: 12px; font-weight: bold; padding: 6px 20px; display: flex; justify-content: space-between; }
-    header { border-bottom: 1px solid var(--border); background: var(--surface); position: sticky; top: 0; z-index: 10; }
-    .nav { max-width: 1140px; margin: 0 auto; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
-    .logo { color: var(--text); text-decoration: none; font-weight: bold; font-size: 18px; letter-spacing: 1px; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.65;
+    }
+    .topbar {
+      background: var(--surface);
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.6px;
+      padding: 8px 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .topbar strong { color: var(--accent); }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(16, 17, 20, 0.96);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .logo {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 20px;
+      letter-spacing: 2px;
+    }
     .logo span { color: var(--accent); }
-    nav a { color: var(--muted); text-decoration: none; margin-left: 20px; font-size: 14px; }
-    nav a:hover, nav a.active { color: var(--text); font-weight: bold; }
-    .container { max-width: 1140px; margin: 0 auto; padding: 48px 20px; }
-    h1 { font-size: 36px; margin-bottom: 10px; }
-    .sub { color: var(--muted); margin-bottom: 28px; }
-    .layout { display: grid; grid-template-columns: 1.7fr 0.9fr; gap: 28px; align-items: start; }
-    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-family: Arial, sans-serif;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      padding-bottom: 4px;
+    }
+    nav a:hover, nav a.active {
+      color: var(--text);
+      border-bottom: 1px solid var(--accent);
+    }
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 48px 20px;
+    }
+    .kicker {
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: clamp(32px, 5vw, 46px);
+      font-weight: normal;
+      margin-bottom: 10px;
+    }
+    .sub {
+      color: var(--muted);
+      margin-bottom: 28px;
+      font-size: 15px;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 1.7fr 0.95fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -36,15 +119,38 @@
       justify-content: space-between;
       gap: 14px;
     }
-    .tag { font-size: 11px; color: var(--accent); font-weight: bold; text-transform: uppercase; }
-    .price { font-size: 20px; font-weight: bold; margin-top: 8px; }
-    .card p { color: var(--muted); font-size: 14px; }
+    .tag {
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      color: var(--accent);
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+    .card h3 {
+      font-size: 19px;
+      font-weight: normal;
+      margin: 6px 0 8px;
+    }
+    .card p {
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+    }
+    .price {
+      font-family: Arial, sans-serif;
+      font-size: 19px;
+      font-weight: bold;
+      color: var(--text);
+      margin-top: 10px;
+    }
     .btn {
       display: inline-block;
       padding: 11px 16px;
-      background: var(--text);
+      background: var(--accent);
       color: var(--bg);
-      border: none;
+      border: 1px solid var(--accent);
+      font-family: Arial, sans-serif;
       font-weight: bold;
       font-size: 13px;
       cursor: pointer;
@@ -52,7 +158,12 @@
       text-align: center;
       width: 100%;
     }
-    .btn-wa { background: #1d462c; color: #c8f7d8; border: 1px solid #2c7849; }
+    .btn:hover { background: var(--text); border-color: var(--text); }
+    .btn-wa {
+      background: #1f3a2b;
+      color: var(--text);
+      border: 1px solid var(--accent);
+    }
     .cart-box {
       background: var(--surface);
       border: 1px solid var(--accent);
@@ -66,18 +177,45 @@
       align-items: center;
       padding: 10px 0;
       border-bottom: 1px dashed var(--border);
-      font-size: 14px;
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      color: var(--muted);
       gap: 10px;
     }
-    .remove-btn { background: none; border: 1px solid var(--border); color: var(--muted); padding: 2px 7px; cursor: pointer; }
-    footer { border-top: 1px solid var(--border); background: var(--surface); margin-top: 56px; padding: 28px 20px; text-align: center; color: var(--muted); font-size: 13px; }
-    @media (max-width: 900px) { .layout, .grid { grid-template-columns: 1fr; } nav a { margin-left: 0; margin-right: 14px; } }
+    .remove-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 3px 8px;
+      cursor: pointer;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      margin-top: 64px;
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+    }
+    @media (max-width: 900px) {
+      .layout, .grid { grid-template-columns: 1fr; }
+      .cart-box { position: static; }
+    }
+    @media (max-width: 640px) {
+      .nav { padding: 14px 16px; }
+      nav { gap: 12px; }
+      nav a { font-size: 13px; }
+      .container { padding: 32px 16px; }
+      .card, .cart-box { padding: 18px; }
+    }
   </style>
 </head>
 <body>
   <div class="topbar">
-    <span>MÜZE 404 // MÜZE MAĞAZASI</span>
-    <span>SINIRLI EDİSYON BASKI &amp; TASARIM OBJELERİ</span>
+    <span>MÜZE 404 // <strong>MÜZE MAĞAZASI</strong></span>
+    <span>SINIRLI EDİSYON BASKI, KART, OBJE &amp; <strong>DİJİTAL ARŞİV</strong></span>
   </div>
 
   <header>
@@ -86,6 +224,7 @@
       <nav>
         <a href="index.html">Ana Sayfa</a>
         <a href="odalar.html">Odalar</a>
+        <a href="galeri.html">Galeri &amp; Hikâyeler</a>
         <a class="active" href="magaza.html">Mağaza</a>
         <a href="randevu.html">Randevu</a>
         <a href="iletisim.html">İletişim</a>
@@ -94,17 +233,18 @@
   </header>
 
   <main class="container">
+    <div class="kicker">Sertifikalı Üretimler</div>
     <h1>Müze Mağazası</h1>
-    <p class="sub">Sınırlı sayıda sanat baskıları, koleksiyon kartları, tasarım objeleri ve dijital arşiv paketleri.</p>
+    <p class="sub">Sınırlı sayıda sanat baskıları, koleksiyon kartları, tasarım objeleri ve dijital koleksiyon paketleri.</p>
 
     <div class="layout">
       <div class="grid" id="urunListesi"></div>
 
       <aside class="cart-box">
         <div class="tag">SİPARİŞ &amp; REZERVASYON SEPETİ</div>
-        <h2 style="font-size: 22px; margin: 6px 0 14px;">Seçilen Eserler</h2>
-        <div id="sepetIcerik" style="color: var(--muted); font-size: 14px;">Sepetiniz şu an boş. Soldan ürün ekleyebilirsiniz.</div>
-        <div style="margin: 18px 0; font-size: 18px; font-weight: bold; display: flex; justify-content: space-between;">
+        <h2 style="font-size: 22px; font-weight: normal; margin: 6px 0 14px;">Seçilen Eserler</h2>
+        <div id="sepetIcerik" style="color: var(--muted); font-family: Arial, sans-serif; font-size: 14px;">Sepetiniz şu an boş. Soldan ürün ekleyebilirsiniz.</div>
+        <div style="margin: 18px 0; font-family: Arial, sans-serif; font-size: 18px; font-weight: bold; display: flex; justify-content: space-between;">
           <span>Toplam:</span>
           <span id="toplamTutar">0 ₺</span>
         </div>
@@ -118,11 +258,11 @@
   <script src="ayarlar.js"></script>
   <script>
     const URUNLER = [
-      { id: "PRD-01", kategori: "Sınırlı Sanat Baskısı", ad: "Salı Pusulası Teknik Planı (50×70 cm)", fiyat: 1450, aciklama: "310 gr pamuklu müze kağıdı üzerine ıslak imzalı 50 adetlik sınırlı baskı." },
-      { id: "PRD-02", kategori: "Koleksiyon Kartları", ad: "Kayıp Nesneler Kataloğu (24 Kart)", fiyat: 680, aciklama: "Mat siyah arşiv kutusunda 24 hayali nesnenin illüstrasyon ve hikaye destesi." },
-      { id: "PRD-03", kategori: "Tasarım Objesi", ad: "Sessizlik Ölçer Masif Pirinç Ağırlık", fiyat: 2200, aciklama: "Lazer kazıma envanter numaralı, 100 adet üretilmiş masaüstü heykel-obje." },
-      { id: "PRD-04", kategori: "Dijital Koleksiyon", ad: "Gece 03:00 Ses Arşivi & 4K Poster Seti", fiyat: 390, aciklama: "Kayıpsız ortam sesleri (FLAC) ve 12 adet yüksek çözünürlüklü dijital afiş." },
-      { id: "PRD-05", kategori: "Sınırlı Sanat Baskısı", ad: "Yarım Kalmış Rüya Spektrumu Baskısı", fiyat: 1150, aciklama: "Florasan turuncu ve siyah mürekkepli, el numaralı 35×50 cm koleksiyon afişi." },
+      { id: "PRD-01", kategori: "Sınırlı Sanat Baskısı", ad: "Gölge Kıyı Teknik Planı (50×70 cm)", fiyat: 1450, aciklama: "310 gr pamuklu müze kağıdı üzerine ıslak imzalı 50 adetlik sınırlı baskı." },
+      { id: "PRD-02", kategori: "Koleksiyon Kartları", ad: "Kayıp Nesneler Kataloğu (24 Kart)", fiyat: 680, aciklama: "Mat siyah arşiv kutusunda 24 hayali nesnenin görsel ve hikaye destesi." },
+      { id: "PRD-03", kategori: "Tasarım Objesi", ad: "Ejderha Gölgesi Masaüstü Pirinç Obje", fiyat: 2200, aciklama: "Lazer kazıma envanter numaralı, 100 adet üretilmiş masaüstü heykel-obje." },
+      { id: "PRD-04", kategori: "Dijital Koleksiyon", ad: "Sarnıç Akustiği Ses Arşivi & 4K Poster Seti", fiyat: 390, aciklama: "Kayıpsız ortam sesleri (FLAC) ve 12 adet yüksek çözünürlüklü dijital afiş." },
+      { id: "PRD-05", kategori: "Sınırlı Sanat Baskısı", ad: "Ayna Küre Yansıma Etüdü Baskısı", fiyat: 1150, aciklama: "Antik altın ve fildişi tonlu, el numaralı 35×50 cm koleksiyon afişi." },
       { id: "PRD-06", kategori: "Tasarım Objesi", ad: "Arşiv 404 Ziyaretçi Mührü & Defter", fiyat: 890, aciklama: "Ahşap saplı kauçuk mühür, ıstampa ve 160 sayfa dikişli kayıt defteri." }
     ];
 
@@ -133,7 +273,7 @@
         <article class="card">
           <div>
             <div class="tag">${u.kategori}</div>
-            <h3 style="margin: 6px 0 8px;">${u.ad}</h3>
+            <h3>${u.ad}</h3>
             <p>${u.aciklama}</p>
             <div class="price">${u.fiyat.toLocaleString("tr-TR")} ₺</div>
           </div>

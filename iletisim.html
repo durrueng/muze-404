@@ -6,47 +6,155 @@
   <title>İletişim — MÜZE 404</title>
   <style>
     :root {
-      --bg: #0c0c0c;
-      --surface: #151514;
-      --text: #f3f0e8;
-      --muted: #a39f96;
-      --accent: #ff4d29;
-      --border: #2a2926;
+      --bg: #101114;
+      --surface: #202329;
+      --surface-deep: #17191e;
+      --text: #E8E4DC;
+      --muted: #C6B99F;
+      --accent: #A68A59;
+      --border: #32363f;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: var(--bg); color: var(--text); font-family: Arial, Helvetica, sans-serif; line-height: 1.6; }
-    .topbar { background: var(--accent); color: #0c0c0c; font-size: 12px; font-weight: bold; padding: 6px 20px; display: flex; justify-content: space-between; }
-    header { border-bottom: 1px solid var(--border); background: var(--surface); position: sticky; top: 0; z-index: 10; }
-    .nav { max-width: 1140px; margin: 0 auto; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
-    .logo { color: var(--text); text-decoration: none; font-weight: bold; font-size: 18px; letter-spacing: 1px; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.65;
+    }
+    .topbar {
+      background: var(--surface);
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.6px;
+      padding: 8px 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .topbar strong { color: var(--accent); }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(16, 17, 20, 0.96);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .logo {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 20px;
+      letter-spacing: 2px;
+    }
     .logo span { color: var(--accent); }
-    nav a { color: var(--muted); text-decoration: none; margin-left: 20px; font-size: 14px; }
-    nav a:hover, nav a.active { color: var(--text); font-weight: bold; }
-    .container { max-width: 1140px; margin: 0 auto; padding: 48px 20px; }
-    h1 { font-size: 36px; margin-bottom: 10px; }
-    .sub { color: var(--muted); margin-bottom: 28px; }
-    .layout { display: grid; grid-template-columns: 1fr 1.25fr; gap: 28px; align-items: start; }
-    .panel { background: var(--surface); border: 1px solid var(--border); padding: 26px; }
-    .info-row { padding: 12px 0; border-bottom: 1px dashed var(--border); font-size: 14px; }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-family: Arial, sans-serif;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      padding-bottom: 4px;
+    }
+    nav a:hover, nav a.active {
+      color: var(--text);
+      border-bottom: 1px solid var(--accent);
+    }
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 48px 20px;
+    }
+    .kicker {
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: clamp(32px, 5vw, 46px);
+      font-weight: normal;
+      margin-bottom: 10px;
+    }
+    .sub {
+      color: var(--muted);
+      margin-bottom: 28px;
+      font-size: 15px;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 26px;
+    }
+    .info-row {
+      padding: 12px 0;
+      border-bottom: 1px dashed var(--border);
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .info-row strong { color: var(--text); }
     .info-row:last-child { border-bottom: none; }
-    .code { font-size: 12px; color: var(--accent); font-weight: bold; }
-    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
-    label { font-size: 12px; font-weight: bold; color: var(--muted); text-transform: uppercase; }
+    .code {
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: bold;
+      letter-spacing: 0.8px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-family: Arial, sans-serif;
+    }
+    label {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
     input, textarea {
-      background: #0e0e0d;
+      background: var(--bg);
       border: 1px solid var(--border);
       color: var(--text);
       padding: 12px;
       font-size: 14px;
-      font-family: Arial, Helvetica, sans-serif;
+      font-family: Arial, sans-serif;
     }
     input:focus, textarea:focus { outline: none; border-color: var(--accent); }
     .btn {
       display: inline-block;
       padding: 12px 18px;
-      background: var(--text);
+      background: var(--accent);
       color: var(--bg);
-      border: none;
+      border: 1px solid var(--accent);
+      font-family: Arial, sans-serif;
       font-weight: bold;
       font-size: 14px;
       cursor: pointer;
@@ -54,15 +162,37 @@
       text-align: center;
       width: 100%;
     }
-    .btn-wa { background: #1d462c; color: #c8f7d8; border: 1px solid #2c7849; margin-top: 14px; }
-    footer { border-top: 1px solid var(--border); background: var(--surface); margin-top: 56px; padding: 28px 20px; text-align: center; color: var(--muted); font-size: 13px; }
-    @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } nav a { margin-left: 0; margin-right: 14px; } }
+    .btn:hover { background: var(--text); border-color: var(--text); }
+    .btn-wa {
+      background: #1f3a2b;
+      color: var(--text);
+      border: 1px solid var(--accent);
+      margin-top: 14px;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      margin-top: 64px;
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+    }
+    @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) {
+      .nav { padding: 14px 16px; }
+      nav { gap: 12px; }
+      nav a { font-size: 13px; }
+      .container { padding: 32px 16px; }
+      .panel { padding: 18px; }
+    }
   </style>
 </head>
 <body>
   <div class="topbar">
-    <span>MÜZE 404 // İLETİŞİM &amp; DOĞRUDAN HAT</span>
-    <span>KÜRATÖRLÜK &amp; SİPARİŞ DESTEĞİ</span>
+    <span>MÜZE 404 // <strong>İLETİŞİM &amp; DOĞRUDAN HAT</strong></span>
+    <span>KÜRATÖRLÜK &amp; <strong>SİPARİŞ DESTEĞİ</strong></span>
   </div>
 
   <header>
@@ -71,6 +201,7 @@
       <nav>
         <a href="index.html">Ana Sayfa</a>
         <a href="odalar.html">Odalar</a>
+        <a href="galeri.html">Galeri &amp; Hikâyeler</a>
         <a href="magaza.html">Mağaza</a>
         <a href="randevu.html">Randevu</a>
         <a class="active" href="iletisim.html">İletişim</a>
@@ -79,13 +210,14 @@
   </header>
 
   <main class="container">
+    <div class="kicker">Ziyaretçi Masası</div>
     <h1>İletişim</h1>
     <p class="sub">Eser başvuruları, mağaza siparişleri veya özel randevu talepleri için bize ulaşabilirsin.</p>
 
     <div class="layout">
       <div class="panel">
         <div class="code">İLETİŞİM BİLGİLERİ</div>
-        <h2 style="font-size: 22px; margin: 6px 0 12px;">Müze 404 Masası</h2>
+        <h2 style="font-size: 24px; font-weight: normal; margin: 6px 0 12px;">Müze 404 Masası</h2>
         <div class="info-row"><strong>Telefon:</strong> <span id="gosterTel"></span></div>
         <div class="info-row"><strong>E-Posta:</strong> <span id="gosterMail"></span></div>
         <div class="info-row"><strong>Adres / Galeri:</strong> <span id="gosterAdres"></span></div>
@@ -95,7 +227,7 @@
 
       <div class="panel">
         <div class="code">MESAJ GÖNDER</div>
-        <h2 style="font-size: 22px; margin: 6px 0 12px;">Hızlı İletişim Formu</h2>
+        <h2 style="font-size: 24px; font-weight: normal; margin: 6px 0 12px;">Hızlı İletişim Formu</h2>
         <form id="iletisimForm">
           <div class="form-group">
             <label for="kimden">Adın Soyadın</label>

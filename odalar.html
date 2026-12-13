@@ -6,104 +6,343 @@
   <title>Odalar &amp; Arşiv — MÜZE 404</title>
   <style>
     :root {
-      --bg: #0c0c0c;
-      --surface: #151514;
-      --text: #f3f0e8;
-      --muted: #a39f96;
-      --accent: #ff4d29;
-      --border: #2a2926;
+      --bg: #101114;
+      --surface: #202329;
+      --surface-deep: #17191e;
+      --text: #E8E4DC;
+      --muted: #C6B99F;
+      --accent: #A68A59;
+      --border: #32363f;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: var(--bg); color: var(--text); font-family: Arial, Helvetica, sans-serif; line-height: 1.6; }
-    .topbar { background: var(--accent); color: #0c0c0c; font-size: 12px; font-weight: bold; padding: 6px 20px; display: flex; justify-content: space-between; }
-    header { border-bottom: 1px solid var(--border); background: var(--surface); position: sticky; top: 0; z-index: 10; }
-    .nav { max-width: 1140px; margin: 0 auto; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
-    .logo { color: var(--text); text-decoration: none; font-weight: bold; font-size: 18px; letter-spacing: 1px; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.65;
+    }
+    .topbar {
+      background: var(--surface);
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.6px;
+      padding: 8px 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .topbar strong { color: var(--accent); }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(16, 17, 20, 0.96);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .logo {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 20px;
+      letter-spacing: 2px;
+    }
     .logo span { color: var(--accent); }
-    nav a { color: var(--muted); text-decoration: none; margin-left: 20px; font-size: 14px; }
-    nav a:hover, nav a.active { color: var(--text); font-weight: bold; }
-    .container { max-width: 1140px; margin: 0 auto; padding: 48px 20px; }
-    h1 { font-size: 36px; margin-bottom: 10px; }
-    .sub { color: var(--muted); margin-bottom: 24px; }
-    .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-family: Arial, sans-serif;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      padding-bottom: 4px;
+    }
+    nav a:hover, nav a.active {
+      color: var(--text);
+      border-bottom: 1px solid var(--accent);
+    }
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 48px 20px;
+    }
+    .kicker {
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: clamp(32px, 5vw, 46px);
+      font-weight: normal;
+      margin-bottom: 12px;
+    }
+    .sub {
+      color: var(--muted);
+      max-width: 760px;
+      margin-bottom: 28px;
+      font-size: 16px;
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
     .filter-btn {
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--muted);
       padding: 10px 16px;
       cursor: pointer;
+      font-family: Arial, sans-serif;
       font-size: 13px;
-      font-weight: bold;
+      transition: all 0.2s;
     }
-    .filter-btn.active, .filter-btn:hover { border-color: var(--accent); color: var(--text); }
-    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .filter-btn.active, .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+      background: #272b33;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 22px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      gap: 16px;
     }
-    .visual {
-      height: 130px;
+    .card-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
       border: 1px solid var(--border);
-      background: #10100f;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 28px;
-      font-weight: bold;
-      letter-spacing: 2px;
-      color: var(--accent);
-      margin-bottom: 12px;
+      background: var(--surface-deep);
+      margin-bottom: 14px;
+      display: block;
     }
-    .code { font-size: 12px; color: var(--accent); font-weight: bold; }
-    .card p { color: var(--muted); font-size: 14px; }
+    .code {
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: bold;
+      letter-spacing: 0.8px;
+    }
+    .card h3 {
+      font-size: 20px;
+      font-weight: normal;
+      margin: 6px 0 8px;
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 14px;
+      font-family: Arial, sans-serif;
+    }
     .btn {
       display: inline-block;
-      padding: 10px 14px;
-      background: var(--text);
+      padding: 11px 16px;
+      background: var(--accent);
       color: var(--bg);
-      border: none;
+      border: 1px solid var(--accent);
+      font-family: Arial, sans-serif;
       font-weight: bold;
       font-size: 13px;
       cursor: pointer;
       text-decoration: none;
       text-align: center;
     }
-    .btn-wa { background: #1d462c; color: #c8f7d8; border: 1px solid #2c7849; }
-    /* Detay Penceresi (Modal) */
+    .btn:hover {
+      background: var(--text);
+      border-color: var(--text);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      background: transparent;
+    }
+    .btn-wa {
+      background: #1f3a2b;
+      color: var(--text);
+      border: 1px solid var(--accent);
+    }
+    .submit-section {
+      margin-top: 64px;
+      padding-top: 48px;
+      border-top: 1px solid var(--border);
+    }
+    .submit-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 1.2fr;
+      gap: 28px;
+      align-items: start;
+      margin-top: 24px;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 26px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-family: Arial, sans-serif;
+    }
+    label {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+    input, select, textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 13px;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .preview-box {
+      border: 1px dashed var(--accent);
+      padding: 12px;
+      margin-bottom: 16px;
+      text-align: center;
+      background: var(--surface-deep);
+      display: none;
+    }
+    .preview-box img {
+      max-width: 100%;
+      max-height: 180px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+    .user-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .user-card {
+      background: var(--surface-deep);
+      border: 1px solid var(--border);
+      padding: 16px;
+    }
+    .user-card img {
+      width: 100%;
+      height: 145px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.82);
+      background: rgba(16, 17, 20, 0.88);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      z-index: 99;
+      z-index: 100;
     }
     .modal-bg.open { display: flex; }
     .modal {
       background: var(--surface);
       border: 1px solid var(--accent);
-      max-width: 560px;
+      max-width: 600px;
       width: 100%;
       padding: 28px;
+      max-height: 90vh;
+      overflow-y: auto;
     }
-    .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .close-btn { background: none; border: 1px solid var(--border); color: var(--text); padding: 4px 10px; cursor: pointer; }
-    .meta { font-size: 13px; color: var(--muted); margin: 12px 0; border-top: 1px dashed var(--border); border-bottom: 1px dashed var(--border); padding: 10px 0; }
-    footer { border-top: 1px solid var(--border); background: var(--surface); margin-top: 56px; padding: 28px 20px; text-align: center; color: var(--muted); font-size: 13px; }
-    @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } nav a { margin-left: 0; margin-right: 14px; } }
+    .modal-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      margin: 12px 0;
+    }
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .close-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 5px 11px;
+      cursor: pointer;
+      font-family: Arial, sans-serif;
+    }
+    .meta {
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      color: var(--muted);
+      margin: 12px 0;
+      border-top: 1px dashed var(--border);
+      border-bottom: 1px dashed var(--border);
+      padding: 12px 0;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      margin-top: 64px;
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+    }
+    @media (max-width: 960px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .submit-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .grid, .user-grid { grid-template-columns: 1fr; }
+      .nav { padding: 14px 16px; }
+      nav { gap: 12px; }
+      nav a { font-size: 13px; }
+      .container { padding: 32px 16px; }
+      .panel, .modal, .card { padding: 18px; }
+    }
   </style>
 </head>
 <body>
   <div class="topbar">
-    <span>MÜZE 404 // SERGİ ODALARI &amp; ENVANTER</span>
-    <span>6 KAYITLI HAYALİ NESNE</span>
+    <span>MÜZE 404 // <strong>SERGİ ODALARI &amp; ARŞİV</strong></span>
+    <span>KATALOG #404 • <strong>3 ODA • 6 ESER</strong></span>
   </div>
 
   <header>
@@ -112,6 +351,7 @@
       <nav>
         <a href="index.html">Ana Sayfa</a>
         <a class="active" href="odalar.html">Odalar</a>
+        <a href="galeri.html">Galeri &amp; Hikâyeler</a>
         <a href="magaza.html">Mağaza</a>
         <a href="randevu.html">Randevu</a>
         <a href="iletisim.html">İletişim</a>
@@ -120,17 +360,69 @@
   </header>
 
   <main class="container">
+    <div class="kicker">Kalıcı ve Geçici Koleksiyon</div>
     <h1>Sergi Odaları</h1>
-    <p class="sub">Odalara göre filtreleme yapabilir, nesnelerin arşiv fişlerini açarak hikâyelerini okuyabilirsin.</p>
+    <p class="sub">Odalara göre filtreleme yapabilir, nesnelerin arşiv fişlerini açarak hikâyelerini okuyabilir ve kendi hayali eserini fotoğrafıyla birlikte arşive önerebilirsin.</p>
 
     <div class="filters">
       <button class="filter-btn active" onclick="filtrele('hepsi', this)">Tüm Odalar (6)</button>
-      <button class="filter-btn" onclick="filtrele('oda1', this)">Oda 01: Yarım Kalmış Rüyalar</button>
-      <button class="filter-btn" onclick="filtrele('oda2', this)">Oda 02: İmkansız Nesneler</button>
-      <button class="filter-btn" onclick="filtrele('oda3', this)">Oda 03: Hiç Yaşanmamış Hatıralar</button>
+      <button class="filter-btn" onclick="filtrele('oda1', this)">Oda 01: Gölge &amp; Yansıma Salonu</button>
+      <button class="filter-btn" onclick="filtrele('oda2', this)">Oda 02: Gözlem &amp; Form Odası</button>
+      <button class="filter-btn" onclick="filtrele('oda3', this)">Oda 03: Donmuş Anlar &amp; Sarnıç</button>
     </div>
 
     <div class="grid" id="eserListesi"></div>
+
+    <section class="submit-section" id="eser-oner">
+      <div class="kicker">Katılımcı Küratörlük</div>
+      <h2>Ziyaretçi Eser Önerisi &amp; Fotoğraf Yükleme</h2>
+      <p class="sub">Aklında var olmayan bir nesne veya hatıra mı var? Adını, hikâyesini ve varsa fotoğrafını yükle; önerin anında alt galeride listelensin ve istersen küratörle WhatsApp'tan paylaş.</p>
+
+      <div class="submit-layout">
+        <form class="panel" id="oneriForm">
+          <div class="form-group">
+            <label for="onerilenAd">Hayali Eser Adı</label>
+            <input type="text" id="onerilenAd" required placeholder="Örn: Gece Yarısı Unutulan Şemsiye" />
+          </div>
+
+          <div class="form-group">
+            <label for="onerilenOda">Uygun Oda</label>
+            <select id="onerilenOda">
+              <option value="Oda 01: Gölge &amp; Yansıma Salonu">Oda 01: Gölge &amp; Yansıma Salonu</option>
+              <option value="Oda 02: Gözlem &amp; Form Odası">Oda 02: Gözlem &amp; Form Odası</option>
+              <option value="Oda 03: Donmuş Anlar &amp; Sarnıç">Oda 03: Donmuş Anlar &amp; Sarnıç</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="onerilenGorsel">Eser Fotoğrafı / Çizimi (İsteğe Bağlı)</label>
+            <input type="file" id="onerilenGorsel" accept="image/*" />
+          </div>
+
+          <div class="preview-box" id="onizlemeKutu">
+            <img id="onizlemeResim" alt="Yüklenen öneri görseli önizlemesi" />
+          </div>
+
+          <div class="form-group">
+            <label for="onerilenHikaye">Eserin Hikâyesi ve Özellikleri</label>
+            <textarea id="onerilenHikaye" rows="4" required placeholder="Ne zaman bulundu, nasıl çalışıyor ve ziyaretçide nasıl bir his bırakıyor?"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="onerenKisi">Öneren Kişi (Takma Ad Olabilir)</label>
+            <input type="text" id="onerenKisi" placeholder="Örn: Duru" />
+          </div>
+
+          <button type="submit" class="btn" style="width: 100%;">Öneriyi Galeriye Ekle</button>
+        </form>
+
+        <div class="panel">
+          <div class="code" style="margin-bottom: 8px;">ZİYARETÇİ ÖNERİ DUVARI</div>
+          <h3 style="font-size: 22px; font-weight: normal; margin-bottom: 14px;">Gönderilen Eser Önerileri</h3>
+          <div class="user-grid" id="oneriListesi"></div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <div class="modal-bg" id="detayModal">
@@ -139,13 +431,14 @@
         <span class="code" id="mKod">ENV-000</span>
         <button class="close-btn" onclick="modalKapat()">Kapat ✕</button>
       </div>
-      <h2 id="mBaslik" style="font-size: 24px;">Eser Adı</h2>
+      <h2 id="mBaslik" style="font-size: 26px; font-weight: normal;">Eser Adı</h2>
+      <img class="modal-img" id="mGorsel" alt="Eser görseli" />
       <div class="meta">
         <div><strong>Oda:</strong> <span id="mOda"></span></div>
         <div><strong>Bulunuş:</strong> <span id="mYil"></span></div>
         <div><strong>Materyal:</strong> <span id="mMateryal"></span></div>
       </div>
-      <p id="mHikaye" style="color: #d6d2c9; font-size: 14px; margin-bottom: 20px;"></p>
+      <p id="mHikaye" style="color: var(--text); font-family: Arial, sans-serif; font-size: 14px; margin-bottom: 20px;"></p>
       <div style="display: flex; gap: 10px; flex-wrap: wrap;">
         <a class="btn" href="randevu.html">Bu Oda İçin Tur Randevusu Al</a>
         <a class="btn btn-wa" id="mWaLink" href="#" target="_blank" rel="noopener">WhatsApp'tan Küratöre Sor</a>
@@ -153,7 +446,7 @@
     </div>
   </div>
 
-  <footer>MÜZE 404 — Dijital Koleksiyon ve Sergi Arşivi</footer>
+  <footer>MÜZE 404 — Dijital Koleksiyon, Katılımcı Arşiv ve Sergi Odaları</footer>
 
   <script src="ayarlar.js"></script>
   <script>
@@ -161,79 +454,81 @@
       {
         kod: "ENV-001",
         oda: "oda1",
-        odaAdi: "Oda 01 // Yarım Kalmış Rüyalar",
-        simge: "07:14",
-        baslik: "Yarım Kalmış Pazar Sabahı Rüyası",
-        yil: "1998 — Kadıköy İskelesi",
-        materyal: "Cam kavanozda yoğunlaştırılmış uyku buharı",
-        ozet: "Çalar saatle bölünen bir rüyanın son 11 saniyesi.",
-        hikaye: "22 Kasım 1998 sabahı saat 07:14'te çalan mekanik bir saatin ardından yastık altından toplanmıştır. Kapağı aralandığında hafif deniz kokusu ve tam anlaşılamayan bir vapur anonsu duyulur."
+        odaAdi: "Oda 01 // Gölge & Yansıma Salonu",
+        gorsel: "gorseller/gorsel1.jpg",
+        baslik: "Gölge Kıyıdaki Nesneler Dizisi",
+        yil: "2021 — Gece Koridoru",
+        materyal: "Karartılmış ahşap, seramik ve yönlü ışık gölgeleri",
+        ozet: "Karanlık salonda dizilmiş nesnelerin duvara düşürdüğü uzun gölgeler.",
+        hikaye: "Karanlık salonda alçak bir hat boyunca dizilmiş nesnelerin duvara düşürdüğü uzun gölgeler, kendi fiziksel biçimlerinden bağımsız bir hikâye anlatır."
       },
       {
         kod: "ENV-014",
         oda: "oda1",
-        odaAdi: "Oda 01 // Yarım Kalmış Rüyalar",
-        simge: "P.S.",
-        baslik: "Hiç Gönderilmemiş Özür Mektubu Mürekkebi",
-        yil: "2011 — Eski Postane Çekmecesi",
-        materyal: "Buharlaşmış dolma kalem mürekkebi",
-        ozet: "Yazıldıktan sonra yırtılıp atılan mektuptan kalan tereddüt ağırlığı.",
-        hikaye: "Kağıdın kendisi geri dönüşüme gitmiş olsa da üzerine sinen pişmanlık duygusu küratörler tarafından izole edilip arşivlenmiştir."
+        odaAdi: "Oda 01 // Gölge & Yansıma Salonu",
+        gorsel: "gorseller/gorsel4.jpg",
+        baslik: "Metal Döküntüden Doğan Dansçı Gölgesi",
+        yil: "2018 — Atölye Kaydı",
+        materyal: "Kesilmiş metal parçalar ve tek noktalı projeksiyon",
+        ozet: "Dağınık metal parçaların doğru ışıkla zarif bir dansçı figürüne dönüşmesi.",
+        hikaye: "Kaidedeki parçalar tek başına kopuk bir metal yığını gibi görünür; ancak tek bir ışık kaynağıyla duvara yansıtıldığında zarif bir dansçı figürüne dönüşür."
       },
       {
         kod: "ENV-027",
         oda: "oda2",
-        odaAdi: "Oda 02 // İmkansız Nesneler",
-        simge: "SALI",
-        baslik: "Sadece Salı Günleri Çalışan Pusula",
-        yil: "1974 — Kuzey Marmara Açıkları",
-        materyal: "Oksitlenmiş pirinç ve cıva ibre",
-        ozet: "Haftanın altı günü kendi etrafında dönen, yalnızca Salı günleri kuzeyi gösteren pusula.",
-        hikaye: "Bir denizcinin tersanede unuttuğu bu pusula, Pazartesi gecesi 23:59'a kadar yön duygusunu tamamen reddeder. Salı günleri ise sahibinin gitmeyi en çok ertelediği şehri gösterir."
+        odaAdi: "Oda 02 // Gözlem & Form Odası",
+        gorsel: "gorseller/gorsel2.jpg",
+        baslik: "Ejderha Gölgesini Taşıyan Porselen Vazo",
+        yil: "1986 — Doğu Arşivi",
+        materyal: "Mavi-altın sırlı porselen ve gölge projeksiyonu",
+        ozet: "Arkasındaki duvara kanatlı bir ejderha silueti yansıtan bezemeli vazo.",
+        hikaye: "Sıcak ışık altında sergilenen bu bezemeli vazo, arkasındaki duvara kendisinden çok farklı, kanatlı bir ejderha gölgesi yansıtır."
       },
       {
         kod: "ENV-042",
         oda: "oda2",
-        odaAdi: "Oda 02 // İmkansız Nesneler",
-        simge: "-04:00",
-        baslik: "Tersine Akan Kum Saati (Eksi 4 Dakika)",
-        yil: "2004 — Karaköy Saatçiler Çarşısı",
-        materyal: "Üfleme kuvars cam ve siyah volkanik toz",
-        ozet: "Çevrildiğinde zamanı ileri değil, dört dakika geriye saran deneysel zaman ölçer.",
-        hikaye: "Sürekli geç kalan bir mimar tarafından sipariş edilmiştir. Kumlar aşağıdan yukarıya doğru süzülür; akış bittiğinde odadaki herkes az önce ne söyleyeceğini unutur."
+        odaAdi: "Oda 02 // Gözlem & Form Odası",
+        gorsel: "gorseller/gorsel3.jpg",
+        baslik: "Çok Gözlü Gözlem Küresi",
+        yil: "2015 — Sessiz Köşe",
+        materyal: "Mat siyah kaide ve çok yüzeyli gözlem heykeli",
+        ozet: "Farklı yüzeylerindeki gözlerle odadaki her hareketi takip eden form.",
+        hikaye: "Yüksek siyah kaide üzerinde duran çok yüzeyli heykeldeki gözler, odadaki her hareketi aynı anda takip eder."
       },
       {
         kod: "ENV-063",
         oda: "oda3",
-        odaAdi: "Oda 03 // Hiç Yaşanmamış Hatıralar",
-        simge: "1996?",
-        baslik: "Var Olmayan Yaz Tatili Polaroidi",
-        yil: "2019 — Bit Pazarı Albümü",
-        materyal: "Solmuş emülsiyon kağıdı",
-        ozet: "Haritada yeri bulunmayan bir sahil kasabasında çekilmiş güneş yanığı kokan kare.",
-        hikaye: "Fotoğraftaki iskelenin koordinatları dünya haritasında bulunmamaktadır. Buna rağmen fotoğrafa uzun bakan ziyaretçiler o iskelede çocukluklarında dondurma yediklerini iddia eder."
+        odaAdi: "Oda 03 // Donmuş Anlar & Sarnıç",
+        gorsel: "gorseller/gorsel5.jpg",
+        baslik: "Uzun Şapkalı Haberci ve Uyuyan Figür",
+        yil: "2022 — Geometrik Salon",
+        materyal: "Çizgisel duvar düzeni, heykel ve masa kurgusu",
+        ozet: "Çizgisel duvar önünde hareketsiz figüre sessiz bir haber uzatan karakter.",
+        hikaye: "Çizgisel duvar desenlerinin önünde duran uzun şapkalı figür, beyaz masadaki hareketsiz bedene sessiz bir haber uzatır."
       },
       {
         kod: "ENV-089",
         oda: "oda3",
-        odaAdi: "Oda 03 // Hiç Yaşanmamış Hatıralar",
-        simge: "“...”",
-        baslik: "Dilinin Ucundaki Kelimenin Maketi",
-        yil: "2023 — Gece 03:15 Kütüphanesi",
-        materyal: "Yarı saydam reçine ve statik elektrik",
-        ozet: "Tam söyleyecekken unutulan o tek kelimenin üç boyutlu geometrik formu.",
-        hikaye: "İnsan zihninde saniyenin onda biri kadar beliren ama sese dönüşemeyen kavramların katılaştırılmış halidir."
+        odaAdi: "Oda 03 // Donmuş Anlar & Sarnıç",
+        gorsel: "gorseller/gorsel6.jpg",
+        baslik: "Sarnıç Kemerlerinde Asılı Ayna Küre",
+        yil: "2024 — Su Altı Galerisi",
+        materyal: "Yansıtıcı küre yüzey ve kemerli sarnıç mimarisi",
+        ozet: "Kemerli karanlık galerinin ortasında mekânı labirente çeviren küre.",
+        hikaye: "Kemerli karanlık galerinin ve su yansımalarının ortasında asılı duran küre, mekânı derin bir yansıma labirentine çevirir."
       }
     ];
 
+    let yuklenenFotoVerisi = "gorseller/gorsel1.jpg";
+
     function eserleriCiz(liste) {
       const alan = document.getElementById("eserListesi");
-      alan.innerHTML = liste.map((e, index) => `
+      alan.innerHTML = liste.map((e) => `
         <article class="card">
           <div>
-            <div class="visual">${e.simge}</div>
-            <div class="code">${e.kod} // ${e.odaAdi.split('//')[0]}</div>
-            <h3 style="margin: 6px 0 8px;">${e.baslik}</h3>
+            <img class="card-img" src="${e.gorsel}" alt="${e.baslik}" />
+            <div class="code">${e.kod} // ${e.odaAdi.split("//")[0]}</div>
+            <h3>${e.baslik}</h3>
             <p>${e.ozet}</p>
           </div>
           <button class="btn" onclick="detayAc('${e.kod}')">Arşiv Fişini Aç</button>
@@ -242,20 +537,17 @@
     }
 
     function filtrele(oda, btn) {
-      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
-      if (oda === "hepsi") {
-        eserleriCiz(ESERLER);
-      } else {
-        eserleriCiz(ESERLER.filter(e => e.oda === oda));
-      }
+      eserleriCiz(oda === "hepsi" ? ESERLER : ESERLER.filter((e) => e.oda === oda));
     }
 
     function detayAc(kod) {
-      const eser = ESERLER.find(e => e.kod === kod);
+      const eser = ESERLER.find((e) => e.kod === kod);
       if (!eser) return;
       document.getElementById("mKod").textContent = eser.kod;
       document.getElementById("mBaslik").textContent = eser.baslik;
+      document.getElementById("mGorsel").src = eser.gorsel;
       document.getElementById("mOda").textContent = eser.odaAdi;
       document.getElementById("mYil").textContent = eser.yil;
       document.getElementById("mMateryal").textContent = eser.materyal;
@@ -270,7 +562,79 @@
       document.getElementById("detayModal").classList.remove("open");
     }
 
+    document.getElementById("onerilenGorsel").addEventListener("change", function (e) {
+      const dosya = e.target.files[0];
+      if (!dosya) return;
+      const okuyucu = new FileReader();
+      okuyucu.onload = function (olay) {
+        yuklenenFotoVerisi = olay.target.result;
+        const kutu = document.getElementById("onizlemeKutu");
+        const resim = document.getElementById("onizlemeResim");
+        resim.src = yuklenenFotoVerisi;
+        kutu.style.display = "block";
+      };
+      okuyucu.readAsDataURL(dosya);
+    });
+
+    function onerileriCiz() {
+      const liste = JSON.parse(localStorage.getItem("muze404_oneriler") || "[]");
+      const alan = document.getElementById("oneriListesi");
+      if (liste.length === 0) {
+        alan.innerHTML = `<p style="color: var(--muted); font-family: Arial, sans-serif; font-size: 14px; grid-column: 1 / -1;">Henüz ziyaretçi önerisi eklenmedi. Soldaki formdan ilk hayali eseri ve fotoğrafını gönderebilirsin.</p>`;
+        return;
+      }
+      alan.innerHTML = liste.slice().reverse().map((item, idx) => {
+        const gercekIndex = liste.length - 1 - idx;
+        const waHref = whatsappLinkOlustur(
+          `Merhaba Müze 404, yeni bir eser önerim var:\nEser: ${item.ad}\nOda: ${item.oda}\nÖneren: ${item.kisi}\nHikaye: ${item.hikaye}`
+        );
+        return `
+          <div class="user-card">
+            <img src="${item.gorsel}" alt="${item.ad}" />
+            <div class="code">${item.oda}</div>
+            <h4 style="font-size: 17px; font-weight: normal; margin: 4px 0 6px;">${item.ad}</h4>
+            <p style="color: var(--muted); font-family: Arial, sans-serif; font-size: 13px; margin-bottom: 8px;">${item.hikaye}</p>
+            <div style="font-family: Arial, sans-serif; font-size: 12px; color: var(--accent); margin-bottom: 10px;">Öneren: ${item.kisi}</div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <a class="btn btn-wa" style="padding: 8px 10px; font-size: 12px; flex: 1;" href="${waHref}" target="_blank" rel="noopener">WhatsApp'a Gönder</a>
+              <button class="btn btn-ghost" style="padding: 8px 10px; font-size: 12px;" onclick="oneriyiSil(${gercekIndex})">Sil</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function oneriyiSil(index) {
+      const liste = JSON.parse(localStorage.getItem("muze404_oneriler") || "[]");
+      liste.splice(index, 1);
+      localStorage.setItem("muze404_oneriler", JSON.stringify(liste));
+      onerileriCiz();
+    }
+
+    document.getElementById("oneriForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const yeniOneri = {
+        ad: document.getElementById("onerilenAd").value.trim(),
+        oda: document.getElementById("onerilenOda").value,
+        hikaye: document.getElementById("onerilenHikaye").value.trim(),
+        kisi: document.getElementById("onerenKisi").value.trim() || "Anonim Ziyaretçi",
+        gorsel: yuklenenFotoVerisi
+      };
+      const mevcut = JSON.parse(localStorage.getItem("muze404_oneriler") || "[]");
+      mevcut.push(yeniOneri);
+      try {
+        localStorage.setItem("muze404_oneriler", JSON.stringify(mevcut));
+      } catch (err) {
+        alert("Fotoğraf boyutu tarayıcı belleğine sığmadı; öneri yine de ekrana eklendi.");
+      }
+      this.reset();
+      yuklenenFotoVerisi = "gorseller/gorsel1.jpg";
+      document.getElementById("onizlemeKutu").style.display = "none";
+      onerileriCiz();
+    });
+
     eserleriCiz(ESERLER);
+    onerileriCiz();
   </script>
 </body>
 </html>
