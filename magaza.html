@@ -144,6 +144,15 @@
       color: var(--text);
       margin-top: 10px;
     }
+    .product-img {
+      width: 100%;
+      height: 175px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: var(--surface-deep);
+      margin-top: 12px;
+      display: block;
+    }
     .btn {
       display: inline-block;
       padding: 11px 16px;
@@ -258,12 +267,12 @@
   <script src="ayarlar.js"></script>
   <script>
     const URUNLER = [
-      { id: "PRD-01", kategori: "Sınırlı Sanat Baskısı", ad: "Gölge Kıyı Teknik Planı (50×70 cm)", fiyat: 1450, aciklama: "310 gr pamuklu müze kağıdı üzerine ıslak imzalı 50 adetlik sınırlı baskı." , gorsel: "golekıyıteknik.png",},
-      { id: "PRD-02", kategori: "Koleksiyon Kartları", ad: "Kayıp Nesneler Kataloğu (24 Kart)", fiyat: 680, aciklama: "Mat siyah arşiv kutusunda 24 hayali nesnenin görsel ve hikaye destesi." , gorsel: "kayipnesneler.png",},
-      { id: "PRD-03", kategori: "Tasarım Objesi", ad: "Ejderha Gölgesi Masaüstü Pirinç Obje", fiyat: 2200, aciklama: "Lazer kazıma envanter numaralı, 100 adet üretilmiş masaüstü heykel-obje." , gorsel: "ejderhagölgesi.png",},
-      { id: "PRD-04", kategori: "Dijital Koleksiyon", ad: "Sarnıç Akustiği Ses Arşivi & 4K Poster Seti", fiyat: 390, aciklama: "Kayıpsız ortam sesleri (FLAC) ve 12 adet yüksek çözünürlüklü dijital afiş." , gorsel: "sarnıçakustiği.png",},
-      { id: "PRD-05", kategori: "Sınırlı Sanat Baskısı", ad: "Ayna Küre Yansıma Etüdü Baskısı", fiyat: 1150, aciklama: "Antik altın ve fildişi tonlu, el numaralı 35×50 cm koleksiyon afişi." , gorsel: "anyaküre.png",},
-      { id: "PRD-06", kategori: "Tasarım Objesi", ad: "Arşiv 404 Ziyaretçi Mührü & Defter", fiyat: 890, aciklama: "Ahşap saplı kauçuk mühür, ıstampa ve 160 sayfa dikişli kayıt defteri." , gorsel: "arsiv404.png",}
+      { id: "PRD-01", kategori: "Sınırlı Sanat Baskısı", ad: "Gölge Kıyı Teknik Planı (50×70 cm)", fiyat: 1450, gorsel: "golgekıyıteknik.png", aciklama: "310 gr pamuklu müze kağıdı üzerine ıslak imzalı 50 adetlik sınırlı baskı." },
+      { id: "PRD-02", kategori: "Koleksiyon Kartları", ad: "Kayıp Nesneler Kataloğu (24 Kart)", fiyat: 680, gorsel: "kayıpnesne.png", aciklama: "Mat siyah arşiv kutusunda 24 hayali nesnenin görsel ve hikaye destesi." },
+      { id: "PRD-03", kategori: "Tasarım Objesi", ad: "Ejderha Gölgesi Masaüstü Pirinç Obje", fiyat: 2200, gorsel: "ejderha.png", aciklama: "Lazer kazıma envanter numaralı, 100 adet üretilmiş masaüstü heykel-obje." },
+      { id: "PRD-04", kategori: "Dijital Koleksiyon", ad: "Sarnıç Akustiği Ses Arşivi & 4K Poster Seti", fiyat: 390, gorsel: "akustik.png", aciklama: "Kayıpsız ortam sesleri (FLAC) ve 12 adet yüksek çözünürlüklü dijital afiş." },
+      { id: "PRD-05", kategori: "Sınırlı Sanat Baskısı", ad: "Ayna Küre Yansıma Etüdü Baskısı", fiyat: 1150, gorsel: "ayna.png", aciklama: "Antik altın ve fildişi tonlu, el numaralı 35×50 cm koleksiyon afişi." },
+      { id: "PRD-06", kategori: "Tasarım Objesi", ad: "Arşiv 404 Ziyaretçi Mührü & Defter", fiyat: 890, gorsel: "muhur.png", aciklama: "Ahşap saplı kauçuk mühür, ıstampa ve 160 sayfa dikişli kayıt defteri." }
     ];
 
     let sepet = [];
@@ -276,6 +285,7 @@
             <h3>${u.ad}</h3>
             <p>${u.aciklama}</p>
             <div class="price">${u.fiyat.toLocaleString("tr-TR")} ₺</div>
+            <img class="product-img" src="${u.gorsel}" alt="${u.ad}" />
           </div>
           <button class="btn" onclick="sepeteEkle('${u.id}')">Sepete Ekle</button>
         </article>
