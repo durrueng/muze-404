@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MÜZE 404 — Var Olmayan Şeylerin Müzesi</title>
+  <style>
+    :root {
+      --bg: #0c0c0c;
+      --surface: #151514;
+      --surface-2: #1c1b19;
+      --text: #f3f0e8;
+      --muted: #a39f96;
+      --accent: #ff4d29;
+      --border: #2a2926;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+    .topbar {
+      background: var(--accent);
+      color: #0c0c0c;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 6px 20px;
+      display: flex;
+      justify-content: space-between;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      position: sticky;
+      top: 0;
+    }
+    .nav {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .logo {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 18px;
+      letter-spacing: 1px;
+    }
+    .logo span { color: var(--accent); }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 14px;
+    }
+    nav a:hover, nav a.active { color: var(--text); font-weight: bold; }
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 48px 20px;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 32px;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 48px;
+    }
+    .tag {
+      display: inline-block;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-size: 12px;
+      padding: 3px 8px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: 42px;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .hero p { color: var(--muted); margin-bottom: 24px; }
+    .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 20px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: bold;
+      border: 1px solid var(--text);
+    }
+    .btn-light { background: var(--text); color: var(--bg); }
+    .btn-dark { background: transparent; color: var(--text); border-color: var(--border); }
+    .btn-wa { background: #1d462c; color: #c8f7d8; border-color: #2c7849; }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 24px;
+    }
+    .panel-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 14px;
+    }
+    .panel-row:last-child { border-bottom: none; }
+    h2 { font-size: 28px; margin-bottom: 8px; }
+    .section-sub { color: var(--muted); margin-bottom: 24px; }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .code { font-size: 12px; color: var(--accent); font-weight: bold; }
+    .card p { color: var(--muted); font-size: 14px; }
+    .link { color: var(--text); text-decoration: none; font-size: 14px; font-weight: bold; }
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      margin-top: 56px;
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    @media (max-width: 820px) {
+      .hero, .grid-3 { grid-template-columns: 1fr; }
+      nav a { margin-left: 0; margin-right: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <span>MÜZE 404 // VAR OLMAYAN NESNELER ARŞİVİ</span>
+    <span>DURUM: AÇIK (SANAL &amp; RANDEVULU)</span>
+  </div>
+
+  <header>
+    <div class="nav">
+      <a class="logo" href="index.html">MÜZE <span>404</span></a>
+      <nav>
+        <a class="active" href="index.html">Ana Sayfa</a>
+        <a href="odalar.html">Odalar</a>
+        <a href="magaza.html">Mağaza</a>
+        <a href="randevu.html">Randevu</a>
+        <a href="iletisim.html">İletişim</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="tag">DENEYSEL KOLEKSİYON</span>
+        <h1>Var Olmayan Şeylerin Müzesi</h1>
+        <p>
+          Yarım kalmış rüyalar, hiç gönderilmemiş mektuplar ve sadece Salı günleri çalışan pusulalar.
+          Müze 404'te her nesnenin bir envanter kodu, geçmişi ve hikâyesi bulunur.
+        </p>
+        <div class="btns">
+          <a class="btn btn-light" href="odalar.html">Odaları Gez</a>
+          <a class="btn btn-dark" href="randevu.html">Randevu Al</a>
+          <a class="btn btn-wa" id="waHeroBtn" href="https://wa.me/905430354130?text=Merhaba%20M%C3%BCze%20404%2C%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp Hattı</a>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="code">KÜRATÖR NOTU</div>
+        <div class="panel-row"><span>Kayıtlı Hayali Eser</span><strong>6 Parça</strong></div>
+        <div class="panel-row"><span>Seri Üretim Mağaza</span><strong>Baskı, Kart, Obje, Dijital</strong></div>
+        <div class="panel-row"><span>Özel Tur &amp; Görüşme</span><strong>Randevulu</strong></div>
+        <div class="panel-row"><span>Canlı Destek</span><strong>WhatsApp Aktif</strong></div>
+      </div>
+    </section>
+
+    <section style="margin-top: 48px;">
+      <h2>Öne Çıkan Eserler</h2>
+      <p class="section-sub">Koleksiyondan üç seçki. Detaylı oda filtreleme ve inceleme için Odalar sayfasına geçebilirsin.</p>
+      <div class="grid-3">
+        <article class="card">
+          <div>
+            <div class="code">ENV-001 // ODA 01</div>
+            <h3 style="margin: 6px 0 8px;">Yarım Kalmış Pazar Sabahı Rüyası</h3>
+            <p>Çalar saatle bölünen bir rüyanın son 11 saniyesi. İçine yaklaşıldığında hafif deniz kokusu duyulur.</p>
+          </div>
+          <a class="link" href="odalar.html">Eseri İncele →</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="code">ENV-027 // ODA 02</div>
+            <h3 style="margin: 6px 0 8px;">Sadece Salı Günleri Çalışan Pusula</h3>
+            <p>Haftanın altı günü kendi etrafında dönen, yalnızca Salı günleri yön gösteren pirinç pusula.</p>
+          </div>
+          <a class="link" href="odalar.html">Eseri İncele →</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="code">ENV-063 // ODA 03</div>
+            <h3 style="margin: 6px 0 8px;">Var Olmayan Yaz Tatili Polaroidi</h3>
+            <p>Haritada yeri bulunmayan bir sahil iskelesinde çekilmiş, güneş yanığı kokan hatıra karesi.</p>
+          </div>
+          <a class="link" href="odalar.html">Eseri İncele →</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    MÜZE 404 — Çok Sayfalı Dijital Müze Projesi • Randevu, Mağaza &amp; WhatsApp Entegrasyonu
+  </footer>
+</body>
+</html>

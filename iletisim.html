@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>İletişim — MÜZE 404</title>
+  <style>
+    :root {
+      --bg: #0c0c0c;
+      --surface: #151514;
+      --text: #f3f0e8;
+      --muted: #a39f96;
+      --accent: #ff4d29;
+      --border: #2a2926;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: Arial, Helvetica, sans-serif; line-height: 1.6; }
+    .topbar { background: var(--accent); color: #0c0c0c; font-size: 12px; font-weight: bold; padding: 6px 20px; display: flex; justify-content: space-between; }
+    header { border-bottom: 1px solid var(--border); background: var(--surface); position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 1140px; margin: 0 auto; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .logo { color: var(--text); text-decoration: none; font-weight: bold; font-size: 18px; letter-spacing: 1px; }
+    .logo span { color: var(--accent); }
+    nav a { color: var(--muted); text-decoration: none; margin-left: 20px; font-size: 14px; }
+    nav a:hover, nav a.active { color: var(--text); font-weight: bold; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 48px 20px; }
+    h1 { font-size: 36px; margin-bottom: 10px; }
+    .sub { color: var(--muted); margin-bottom: 28px; }
+    .layout { display: grid; grid-template-columns: 1fr 1.25fr; gap: 28px; align-items: start; }
+    .panel { background: var(--surface); border: 1px solid var(--border); padding: 26px; }
+    .info-row { padding: 12px 0; border-bottom: 1px dashed var(--border); font-size: 14px; }
+    .info-row:last-child { border-bottom: none; }
+    .code { font-size: 12px; color: var(--accent); font-weight: bold; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    label { font-size: 12px; font-weight: bold; color: var(--muted); text-transform: uppercase; }
+    input, textarea {
+      background: #0e0e0d;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px;
+      font-size: 14px;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    input:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      background: var(--text);
+      color: var(--bg);
+      border: none;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      width: 100%;
+    }
+    .btn-wa { background: #1d462c; color: #c8f7d8; border: 1px solid #2c7849; margin-top: 14px; }
+    footer { border-top: 1px solid var(--border); background: var(--surface); margin-top: 56px; padding: 28px 20px; text-align: center; color: var(--muted); font-size: 13px; }
+    @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } nav a { margin-left: 0; margin-right: 14px; } }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <span>MÜZE 404 // İLETİŞİM &amp; DOĞRUDAN HAT</span>
+    <span>KÜRATÖRLÜK &amp; SİPARİŞ DESTEĞİ</span>
+  </div>
+
+  <header>
+    <div class="nav">
+      <a class="logo" href="index.html">MÜZE <span>404</span></a>
+      <nav>
+        <a href="index.html">Ana Sayfa</a>
+        <a href="odalar.html">Odalar</a>
+        <a href="magaza.html">Mağaza</a>
+        <a href="randevu.html">Randevu</a>
+        <a class="active" href="iletisim.html">İletişim</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>İletişim</h1>
+    <p class="sub">Eser başvuruları, mağaza siparişleri veya özel randevu talepleri için bize ulaşabilirsin.</p>
+
+    <div class="layout">
+      <div class="panel">
+        <div class="code">İLETİŞİM BİLGİLERİ</div>
+        <h2 style="font-size: 22px; margin: 6px 0 12px;">Müze 404 Masası</h2>
+        <div class="info-row"><strong>Telefon:</strong> <span id="gosterTel"></span></div>
+        <div class="info-row"><strong>E-Posta:</strong> <span id="gosterMail"></span></div>
+        <div class="info-row"><strong>Adres / Galeri:</strong> <span id="gosterAdres"></span></div>
+        <div class="info-row"><strong>Çalışma Saatleri:</strong> Her gün 10:00 – 23:00</div>
+        <a id="direktWa" class="btn btn-wa" href="#" target="_blank" rel="noopener">WhatsApp'tan Direkt Yaz</a>
+      </div>
+
+      <div class="panel">
+        <div class="code">MESAJ GÖNDER</div>
+        <h2 style="font-size: 22px; margin: 6px 0 12px;">Hızlı İletişim Formu</h2>
+        <form id="iletisimForm">
+          <div class="form-group">
+            <label for="kimden">Adın Soyadın</label>
+            <input type="text" id="kimden" required placeholder="Adın ve soyadın" />
+          </div>
+          <div class="form-group">
+            <label for="konu">Konu</label>
+            <input type="text" id="konu" required placeholder="Örn: Sınırlı baskı siparişi veya yeni eser önerisi" />
+          </div>
+          <div class="form-group">
+            <label for="mesaj">Mesajın</label>
+            <textarea id="mesaj" rows="4" required placeholder="Mesajını buraya yaz..."></textarea>
+          </div>
+          <button type="submit" class="btn">Mesajı WhatsApp Üzerinden İlet</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer>MÜZE 404 — İletişim ve Ziyaretçi Masası</footer>
+
+  <script src="ayarlar.js"></script>
+  <script>
+    document.getElementById("gosterTel").textContent = MUZE_AYARLAR.telefonGorunen;
+    document.getElementById("gosterMail").textContent = MUZE_AYARLAR.eposta;
+    document.getElementById("gosterAdres").textContent = MUZE_AYARLAR.adres;
+    document.getElementById("direktWa").href = whatsappLinkOlustur("Merhaba Müze 404, size bir sorum var.");
+
+    document.getElementById("iletisimForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const ad = document.getElementById("kimden").value.trim();
+      const konu = document.getElementById("konu").value.trim();
+      const icerik = document.getElementById("mesaj").value.trim();
+      const link = whatsappLinkOlustur(`Merhaba Müze 404,\nGönderen: ${ad}\nKonu: ${konu}\nMesaj: ${icerik}`);
+      window.open(link, "_blank", "noopener");
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Randevu Sistemi — MÜZE 404</title>
+  <style>
+    :root {
+      --bg: #0c0c0c;
+      --surface: #151514;
+      --text: #f3f0e8;
+      --muted: #a39f96;
+      --accent: #ff4d29;
+      --border: #2a2926;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: Arial, Helvetica, sans-serif; line-height: 1.6; }
+    .topbar { background: var(--accent); color: #0c0c0c; font-size: 12px; font-weight: bold; padding: 6px 20px; display: flex; justify-content: space-between; }
+    header { border-bottom: 1px solid var(--border); background: var(--surface); position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 1140px; margin: 0 auto; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .logo { color: var(--text); text-decoration: none; font-weight: bold; font-size: 18px; letter-spacing: 1px; }
+    .logo span { color: var(--accent); }
+    nav a { color: var(--muted); text-decoration: none; margin-left: 20px; font-size: 14px; }
+    nav a:hover, nav a.active { color: var(--text); font-weight: bold; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 48px 20px; }
+    h1 { font-size: 36px; margin-bottom: 10px; }
+    .sub { color: var(--muted); margin-bottom: 28px; }
+    .layout { display: grid; grid-template-columns: 1.35fr 1fr; gap: 28px; align-items: start; }
+    .panel { background: var(--surface); border: 1px solid var(--border); padding: 26px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .form-group.full { grid-column: 1 / -1; }
+    label { font-size: 12px; font-weight: bold; color: var(--muted); text-transform: uppercase; }
+    input, select, textarea {
+      background: #0e0e0d;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px;
+      font-size: 14px;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      background: var(--text);
+      color: var(--bg);
+      border: none;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+    }
+    .btn-wa { background: #1d462c; color: #c8f7d8; border: 1px solid #2c7849; margin-top: 14px; width: 100%; }
+    .ticket {
+      border: 1px solid var(--accent);
+      background: #141211;
+      padding: 22px;
+      margin-top: 20px;
+      display: none;
+    }
+    .ticket.visible { display: block; }
+    .code { font-size: 12px; color: var(--accent); font-weight: bold; }
+    .saved-item {
+      border-bottom: 1px dashed var(--border);
+      padding: 12px 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .saved-item:last-child { border-bottom: none; }
+    footer { border-top: 1px solid var(--border); background: var(--surface); margin-top: 56px; padding: 28px 20px; text-align: center; color: var(--muted); font-size: 13px; }
+    @media (max-width: 860px) { .layout, .form-grid { grid-template-columns: 1fr; } nav a { margin-left: 0; margin-right: 14px; } }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <span>MÜZE 404 // RANDEVU &amp; ÖZEL ZİYARET SİSTEMİ</span>
+    <span>ANINDA ONAY KODU &amp; WHATSAPP AKTARIMI</span>
+  </div>
+
+  <header>
+    <div class="nav">
+      <a class="logo" href="index.html">MÜZE <span>404</span></a>
+      <nav>
+        <a href="index.html">Ana Sayfa</a>
+        <a href="odalar.html">Odalar</a>
+        <a href="magaza.html">Mağaza</a>
+        <a class="active" href="randevu.html">Randevu</a>
+        <a href="iletisim.html">İletişim</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Randevu Oluştur</h1>
+    <p class="sub">Özel sergi turu, küratör görüşmesi veya hayali nesne kayıt seansı için tarih ve saat seç.</p>
+
+    <div class="layout">
+      <div class="panel">
+        <form id="randevuForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="adSoyad">Ad Soyad</label>
+              <input type="text" id="adSoyad" required placeholder="Örn: Deniz Yılmaz" />
+            </div>
+
+            <div class="form-group">
+              <label for="telefon">Telefon / WhatsApp</label>
+              <input type="tel" id="telefon" required placeholder="05xx xxx xx xx" />
+            </div>
+
+            <div class="form-group">
+              <label for="randevuTur">Randevu Türü</label>
+              <select id="randevuTur">
+                <option value="Özel Rehberli Müze Turu">Özel Rehberli Müze Turu</option>
+                <option value="Küratörle Eser Hikayesi Görüşmesi">Küratörle Eser Hikayesi Görüşmesi</option>
+                <option value="Sınırlı Baskı &amp; Koleksiyon İnceleme">Sınırlı Baskı &amp; Koleksiyon İnceleme</option>
+                <option value="Yeni Hayali Nesne Bağış / Kayıt Başvurusu">Yeni Hayali Nesne Bağış / Kayıt Başvurusu</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="odaSecim">Odaklanılacak Oda</label>
+              <select id="odaSecim">
+                <option value="Tüm Odalar">Tüm Odalar</option>
+                <option value="Oda 01: Yarım Kalmış Rüyalar">Oda 01: Yarım Kalmış Rüyalar</option>
+                <option value="Oda 02: İmkansız Nesneler">Oda 02: İmkansız Nesneler</option>
+                <option value="Oda 03: Hiç Yaşanmamış Hatıralar">Oda 03: Hiç Yaşanmamış Hatıralar</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="tarih">Tarih</label>
+              <input type="date" id="tarih" required />
+            </div>
+
+            <div class="form-group">
+              <label for="saat">Saat Dilimi</label>
+              <select id="saat">
+                <option value="11:00">11:00</option>
+                <option value="14:00">14:00</option>
+                <option value="16:30">16:30</option>
+                <option value="19:00">19:00</option>
+                <option value="21:30">21:30 (Gece Seansı)</option>
+              </select>
+            </div>
+
+            <div class="form-group full">
+              <label for="notAlani">Not / İlgilendiğin Nesne Kodu</label>
+              <textarea id="notAlani" rows="3" placeholder="Örn: ENV-027 Salı Pusulası hakkında bilgi almak istiyorum."></textarea>
+            </div>
+          </div>
+
+          <button type="submit" class="btn" style="width: 100%;">Randevu Bileti Oluştur</button>
+        </form>
+
+        <div class="ticket" id="biletKutusu">
+          <div class="code">RANDEVU KAYDI OLUŞTURULDU // <span id="biletKod"></span></div>
+          <h2 id="biletAd" style="font-size: 22px; margin: 6px 0 10px;"></h2>
+          <p id="biletDetay" style="font-size: 14px; color: #d6d2c9;"></p>
+          <a id="biletWaBtn" class="btn btn-wa" href="#" target="_blank" rel="noopener">Randevuyu WhatsApp'tan Teyit Et</a>
+        </div>
+      </div>
+
+      <aside class="panel">
+        <div class="code">KAYITLI RANDEVULARIM (TARAYICI)</div>
+        <h2 style="font-size: 22px; margin: 6px 0 12px;">Son Randevular</h2>
+        <div id="kayitliListe">
+          <p style="color: var(--muted); font-size: 14px;">Henüz oluşturulmuş bir randevu kaydı yok.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>MÜZE 404 — Dijital ve Randevulu Ziyaret Sistemi</footer>
+
+  <script src="ayarlar.js"></script>
+  <script>
+    const form = document.getElementById("randevuForm");
+    const tarihInput = document.getElementById("tarih");
+    tarihInput.valueAsDate = new Date();
+
+    function randevulariGoster() {
+      const kayitlar = JSON.parse(localStorage.getItem("muze404_randevular") || "[]");
+      const alan = document.getElementById("kayitliListe");
+      if (kayitlar.length === 0) {
+        alan.innerHTML = '<p style="color: var(--muted); font-size: 14px;">Henüz oluşturulmuş bir randevu kaydı yok.</p>';
+        return;
+      }
+      alan.innerHTML = kayitlar.slice().reverse().map(r => `
+        <div class="saved-item">
+          <strong style="color: var(--text);">${r.kod}</strong> — ${r.adSoyad}<br/>
+          ${r.tur} (${r.oda})<br/>
+          <span>${r.tarih} • ${r.saat}</span>
+        </div>
+      `).join("");
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const kod = "M404-" + Math.floor(1000 + Math.random() * 9000);
+      const kayit = {
+        kod,
+        adSoyad: document.getElementById("adSoyad").value.trim(),
+        telefon: document.getElementById("telefon").value.trim(),
+        tur: document.getElementById("randevuTur").value,
+        oda: document.getElementById("odaSecim").value,
+        tarih: document.getElementById("tarih").value,
+        saat: document.getElementById("saat").value,
+        not: document.getElementById("notAlani").value.trim()
+      };
+
+      const mevcut = JSON.parse(localStorage.getItem("muze404_randevular") || "[]");
+      mevcut.push(kayit);
+      localStorage.setItem("muze404_randevular", JSON.stringify(mevcut));
+
+      document.getElementById("biletKod").textContent = kayit.kod;
+      document.getElementById("biletAd").textContent = `${kayit.adSoyad} — ${kayit.tur}`;
+      document.getElementById("biletDetay").innerHTML = `
+        <strong>Oda:</strong> ${kayit.oda}<br/>
+        <strong>Tarih &amp; Saat:</strong> ${kayit.tarih} / ${kayit.saat}<br/>
+        <strong>İletişim:</strong> ${kayit.telefon}<br/>
+        ${kayit.not ? `<strong>Not:</strong> ${kayit.not}` : ""}
+      `;
+
+      const waMetin = `Merhaba Müze 404, randevu talebim oluştu:\nKod: ${kayit.kod}\nAd Soyad: ${kayit.adSoyad}\nTür: ${kayit.tur}\nOda: ${kayit.oda}\nTarih/Saat: ${kayit.tarih} ${kayit.saat}\nNot: ${kayit.not || "-"}`;
+      document.getElementById("biletWaBtn").href = whatsappLinkOlustur(waMetin);
+      document.getElementById("biletKutusu").classList.add("visible");
+
+      randevulariGoster();
+    });
+
+    randevulariGoster();
+  </script>
+</body>
+</html>
