@@ -121,7 +121,7 @@
     }
     .frame-box img {
       width: 100%;
-      height: 300px;
+      height: 320px;
       object-fit: cover;
       display: block;
     }
@@ -189,7 +189,7 @@
     }
     @media (max-width: 860px) {
       .exhibit-item { grid-template-columns: 1fr; }
-      .frame-box img { height: 220px; }
+      .frame-box img { height: 250px; }
     }
     @media (max-width: 640px) {
       .nav { padding: 14px 16px; }
@@ -204,7 +204,7 @@
 <body>
   <div class="topbar">
     <span>MÜZE 404 // <strong>GÖRSEL VİTRİN &amp; ESER HİKÂYELERİ</strong></span>
-    <span>6 SERGİ GÖRSELİ // <strong>#101114 • #202329 • #C6B99F • #A68A59 • #E8E4DC</strong></span>
+    <span>6 YENİ ESER // <strong>#101114 • #202329 • #C6B99F • #A68A59 • #E8E4DC</strong></span>
   </div>
 
   <header>
@@ -225,7 +225,7 @@
     <div class="kicker">Kalıcı Görsel Seçki</div>
     <h1>Müze Görselleri ve Hikâyeleri</h1>
     <p class="sub">
-      Müzenin seçilmiş altı görseli, her birinin envanter künyesi ve ardındaki var olmayan hikâyeler bu vitrinde bir araya geliyor.
+      Var olmayan nesneler arşivinden altı özel envanter. Her birinin arkasında saklı kalmış hikâyeler ve sergi ayrıntıları yer almaktadır.
     </p>
 
     <div class="exhibit-list" id="galeriVitrin"></div>
@@ -237,52 +237,52 @@
   <script>
     const GALERI_HIKAYELERI = [
       {
-        kod: "VTR-401",
-        oda: "Salon I // Gölge İzleri",
-        baslik: "Gölge Kıyıdaki Nesneler Dizisi",
-        gorsel: "gorseller/gorsel1.png",
-        tarih: "Kayıt: 2021 — Gece Koridoru",
-        hikaye: "Karanlık salonda alçak bir hat boyunca dizilmiş nesnelerin duvara düşürdüğü uzun gölgeler, kendi fiziksel biçimlerinden bağımsız bir hikâye anlatır. Ziyaretçiler objelere değil, duvardaki gölgelerin hiç değişmeyen siluetine bakarak hiç yaşanmamış akşam yürüyüşlerini hatırlar."
+        kod: "ENV-501",
+        oda: "Salon I // Tırmanılmamış Merdivenler Odası",
+        baslik: "Hiç Tırmanılmamış Merdivenler Odası",
+        gorsel: "gorseller/merdiven.png",
+        tarih: "Kayıt: 1994 — Gece Arşivi",
+        hikaye: "Cam fanus içinde döne döne yukarı çıkan, havada asılı duran minyatür bir merdiven ve tepesindeki boşluğa açılan pirinç kapı. Ziyaretçilerin merdivene her yaklaşışında, basamakların etrafında hafif bir sis buğusu ve tırmanma arzusu uyandıran sessiz bir rüzgâr akımı oluştuğu kayıt altına alınmıştır."
       },
       {
-        kod: "VTR-402",
-        oda: "Salon II // Görünmeyen Suretler",
-        baslik: "Ejderha Gölgesini Taşıyan Porselen Vazo",
-        gorsel: "gorseller/gorsel2.png",
-        tarih: "Kayıt: 1986 — Doğu Arşivi",
-        hikaye: "Sıcak ışık altında sergilenen bu bezemeli vazo, arkasındaki duvara kendisinden çok farklı, kanatlı bir ejderha gölgesi yansıtır. Vazonun içi tamamen boş olsa da gölgenin düştüğü yüzeyde rüzgârla karışan fısıltılar duyulduğu söylenir."
+        kod: "ENV-502",
+        oda: "Salon II // Kayıp Kelimeler Atölyesi",
+        baslik: "Unutulmuş Bir Kelimenin Mekanik Anatomisi",
+        gorsel: "gorseller/kayipkelimeler.png",
+        tarih: "Kayıt: 1978 — Eski Kütüphane",
+        hikaye: "Kalın, yıpranmış bir antik kitabın sayfalarından dışarı taşan, adeta organik bir bitki gibi filizlenen pirinç çarklar, dişliler ve mekanik bitki motifleri. Kitabın içinden sızan loş ışıkla çalışan bu mekanizma, zihinde kaybolan o tek kelimenin ritmini ölçer."
       },
       {
-        kod: "VTR-403",
-        oda: "Salon III // Gözlemci Formlar",
-        baslik: "Çok Gözlü Gözlem Küresi",
-        gorsel: "gorseller/gorsel3.png",
-        tarih: "Kayıt: 2015 — Sessiz Köşe",
-        hikaye: "Yüksek siyah kaide üzerinde duran çok yüzeyli heykeldeki gözler, odadaki her hareketi aynı anda takip eder. Arşiv kayıtlarına göre bu nesne, salondaki en samimi düşünceyi diğerlerinden önce fark edip hafifçe parlar."
+        kod: "ENV-503",
+        oda: "Salon III // Yansıma Teorisi",
+        baslik: "Kendini Yansıtamayan Denizin Aynası",
+        gorsel: "gorseller/yansima.png",
+        tarih: "Kayıt: 2011 — Deniz Kıyısı Deposu",
+        hikaye: "Antik altın varaklı devasa ayaklı bir ayna çerçevesi; ancak camında yansıma yerine üç boyutlu, kabaran, donmuş, koyu lacivert ve köpüklü bir deniz yükseliyor. Aynaya bakan herkes kendi yüzü yerine hiç gitmediği bir fırtınanın kıyısını görür."
       },
       {
-        kod: "VTR-404",
-        oda: "Salon IV // Işık ve Denge",
-        baslik: "Metal Döküntüden Doğan Dansçı Gölgesi",
-        gorsel: "gorseller/gorsel4.png",
-        tarih: "Kayıt: 2018 — Atölye Kaydı",
-        hikaye: "Kaidedeki parçalar tek başına dağınık ve kopuk bir metal yığını gibi görünür; ancak tek bir ışık kaynağıyla duvara yansıtıldığında zarif bir dansçı figürüne dönüşür. Küratörler bu eseri dağınıklığın içindeki gizli denge olarak tanımlar."
+        kod: "ENV-504",
+        oda: "Salon IV // Kayıp Sesler Galerisi",
+        baslik: "Kafesteki Kayıp Şarkı",
+        gorsel: "gorseller/kayipsesler.png",
+        tarih: "Kayıt: 2002 — Çatı Katı Sandığı",
+        hikaye: "Sık telli pirinç bir kafesin tam merkezinde havada asılı duran, kendi ışığıyla parlayan küçük bir bulut ve etrafına iliştirilmiş nota parçacıkları. Kafesin yanından geçerken yalnızca kulakla değil, zihnin içinde yankılanan hafif, eski bir melodi duyulur."
       },
       {
-        kod: "VTR-405",
-        oda: "Salon V // Donmuş Anlar",
-        baslik: "Uzun Şapkalı Haberci ve Uyuyan Figür",
-        gorsel: "gorseller/gorsel5.png",
-        tarih: "Kayıt: 2022 — Geometrik Salon",
-        hikaye: "Çizgisel duvar desenlerinin önünde duran uzun şapkalı figür, beyaz masadaki hareketsiz bedene sessiz bir haber uzatır. Odada adım sesi duyulmaz; ziyaretçiler yalnızca iki figür arasındaki o zamansız bekleyişi hisseder."
+        kod: "ENV-505",
+        oda: "Salon V // Zaman ve Bağlantı Salonu",
+        baslik: "Hiç Cevaplanmamış Telefon Görüşmesi",
+        gorsel: "gorseller/telefon.png",
+        tarih: "Kayıt: 1989 — Santral Kalıntısı",
+        hikaye: "1930'lardan kalma siyah-pirinç bir masa telefonu; ahizesinden dışarı donmuş su, cam damlaları ve kristalize ses dalgaları gibi süzülen bir akıntı dökülüyor. Hiçbir zaman kurulmamış bir bağın, söylenmemiş kelimelerin katılaşmış formu."
       },
       {
-        kod: "VTR-406",
-        oda: "Salon VI // Sonsuz Yansıma",
-        baslik: "Sarnıç Kemerlerinde Asılı Ayna Küre",
-        gorsel: "gorseller/gorsel6.png",
-        tarih: "Kayıt: 2024 — Su Altı Galerisi",
-        hikaye: "Kemerli karanlık galerinin ve su yansımalarının ortasında asılı duran küre, mekânı derin bir yansıma labirentine çevirir. Küreye her bakışta farklı bir açı açılır ve odadaki zaman algısı bir anlığına askıda kalır."
+        kod: "ENV-506",
+        oda: "Salon VI // Yazılmamış Hikâyeler Bölümü",
+        baslik: "Yazılmamış Romanların Tohumu",
+        gorsel: "gorseller/tohum.png",
+        tarih: "Kayıt: 2017 — Arşiv Odası",
+        hikaye: "Antika daktilonun şeridinden ve merdanesinden yukarıya doğru bir ağaç gibi dallanıp budaklanan kuru dallar ve üzerinde asılı küçük elyazısı etiket yaprakları. Hiç yazılmamış, yarıda kalmış tüm taslakların organik bir varlığa dönüşmüş hali."
       }
     ];
 
